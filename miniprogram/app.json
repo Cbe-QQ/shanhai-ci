@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/home/home", "pages/game/game", "pages/rules/rules"],
+  "window": {
+    "navigationBarTitleText": "山海祠",
+    "navigationBarBackgroundColor": "#1c1712",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1c1712",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

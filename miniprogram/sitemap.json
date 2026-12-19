@@ -1,0 +1,4 @@
+{
+  "desc": "山海祠",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

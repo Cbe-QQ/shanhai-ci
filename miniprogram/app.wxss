@@ -1,0 +1,26 @@
+page {
+  background: #1c1712;
+  color: #f3eadc;
+  font-family: "Songti SC", "STKaiti", "KaiTi", serif;
+}
+
+button {
+  margin: 0;
+  padding: 0 28rpx;
+  line-height: 72rpx;
+  height: 72rpx;
+  background: #8d3d32;
+  color: #f6efe4;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+}
+
+button::after {
+  border: none;
+}
+
+button.ghost {
+  background: transparent;
+  color: #e6d7c2;
+  border: 1rpx solid rgba(230, 215, 194, 0.35);
+}

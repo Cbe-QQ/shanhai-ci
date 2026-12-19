@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Local playtest leftovers
+miniprogram/playtest-state.json
+miniprogram/playtest-public.json
+miniprogram/playtest-state.lock/
+miniprogram/move-*.json
+move-*.json

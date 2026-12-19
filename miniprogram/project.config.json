@@ -1,0 +1,29 @@
+{
+  "description": "山海祠，同机轮流的祭材入祠对局",
+  "packOptions": {
+    "ignore": [
+      { "type": "suffix", "value": ".py" },
+      { "type": "suffix", "value": ".html" },
+      { "type": "suffix", "value": ".css" },
+      { "type": "file", "value": "play.js" },
+      { "type": "file", "value": "audio.js" },
+      { "type": "file", "value": "playturn.js" },
+      { "type": "file", "value": "watch.js" },
+      { "type": "file", "value": "utils/game.test.js" },
+      { "type": "glob", "value": "playtest*" },
+      { "type": "glob", "value": "move-*" }
+    ],
+    "include": []
+  },
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "enhance": true,
+    "postcss": true,
+    "compileWorklet": false
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "山海祠",
+  "condition": {}
+}

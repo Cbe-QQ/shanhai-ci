@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>山海祠观战</title>
+  <link rel="stylesheet" href="play.css" />
+  <style>
+    body { padding: 16px; }
+    .watch-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .players { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .seat { background: #261f19; border-radius: 12px; padding: 10px; }
+    .seat.on { outline: 2px solid #8d3d32; }
+    .seat h2 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
+    .minirow { display: flex; gap: 6px; overflow-x: auto; }
+    .minirow .slot { width: 148px; }
+  </style>
+</head>
+<body>
+  <div id="board">等待开局…</div>
+  <script src="watch.js"></script>
+</body>
+</html>

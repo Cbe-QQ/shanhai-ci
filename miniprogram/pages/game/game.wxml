@@ -1,0 +1,152 @@
+<view class="page" wx:if="{{ready}}">
+  <view class="top">
+    <view class="round">第 {{round}} 轮 · {{currentName}} <text class="music" bindtap="toggleMusic">{{musicOn ? "音乐开" : "音乐关"}}</text> <text class="music" bindtap="openRules">规则</text></view>
+    <view class="scores">
+      <view
+        wx:for="{{players}}"
+        wx:key="index"
+        class="score {{item.active ? 'on' : ''}}"
+        data-index="{{item.index}}"
+        bindtap="showPlayer"
+      >{{item.name}} {{item.score}}</view>
+    </view>
+  </view>
+
+  <view class="hint">{{hint}}<text wx:if="{{ending && !over}}"> · 已有人到 18 分，打完这一轮</text></view>
+
+  <view class="supply">
+    <view
+      wx:for="{{supply}}"
+      wx:key="key"
+      class="gem {{picked[item.key] ? 'picked' : ''}}"
+      style="background: {{item.hex}}"
+      data-color="{{item.key}}"
+      bindtap="tapSupply"
+    >
+      <text class="gem-name">{{item.key}}</text>
+      <text class="gem-n">{{item.n}}</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="market" wx:if="{{mode !== 'handoff' && mode !== 'over'}}">
+    <view wx:for="{{rows}}" wx:key="id" class="row">
+      <view class="row-label">{{item.label}}，只亮下面这几张。牌库剩 {{item.left}} 张，不能翻看</view>
+      <scroll-view scroll-x class="slots">
+        <view
+          wx:for="{{item.slots}}"
+          wx:for-item="slot"
+          wx:key="index"
+          class="slot {{slot.card ? '' : 'empty'}} {{slot.card.afford ? 'afford' : ''}} {{slot.card.evolveTo ? 'to' : ''}}"
+          data-row="{{item.id}}"
+          data-index="{{slot.index}}"
+          bindtap="tapMarket"
+        >
+          <block wx:if="{{slot.card}}">
+            <view class="top">
+              <text class="pts">{{slot.card.points}}</text>
+              <view class="evo" wx:if="{{slot.card.next}}">
+                <text>→{{slot.card.next}}</text>
+                <text wx:for="{{slot.card.evolve}}" wx:for-item="need" wx:key="k" class="pip" style="background: {{need.hex}}">{{need.k}}{{need.n}}</text>
+              </view>
+            </view>
+            <view class="px" style="{{slot.card.pixel}}"></view>
+            <view class="nm">{{slot.card.name}}</view>
+            <view class="bot">
+              <view>
+                <text wx:for="{{slot.card.costs}}" wx:for-item="cost" wx:key="k" class="pip" style="background: {{cost.hex}}">{{cost.k}}{{cost.n}}</text>
+                <text wx:if="{{slot.card.xirang}}" class="pip xirang">息</text>
+              </view>
+              <view>
+                <text wx:for="{{slot.card.bonus}}" wx:for-item="gem" wx:key="k" class="pip" style="background: {{gem.hex}}">{{gem.k}}</text>
+              </view>
+            </view>
+          </block>
+          <view wx:else class="empty-text">空</view>
+        </view>
+      </scroll-view>
+    </view>
+    <view class="log">
+      <view wx:for="{{log}}" wx:key="index">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="handoff" wx:if="{{mode === 'handoff'}}">
+    <button bindtap="beginTurn">我是 {{currentName}}，开始</button>
+  </view>
+
+  <view class="over" wx:if="{{mode === 'over'}}">
+    <view class="over-title">祠成</view>
+    <view wx:for="{{ranking}}" wx:key="name" class="rank">{{index + 1}}. {{item.name}}　{{item.score}} 分</view>
+    <button bindtap="again">再来一局</button>
+  </view>
+
+  <view class="dock" wx:if="{{mode !== 'handoff' && mode !== 'over'}}">
+    <view class="who">{{shown.name}} · {{shown.score}} 分 · 手里 {{shown.total}} 枚</view>
+    <view class="line" wx:if="{{shown.bonus.length}}">
+      <text class="tiny">食性</text>
+      <text wx:for="{{shown.bonus}}" wx:key="key" class="pip" style="background: {{item.hex}}">{{item.key}}{{item.n}}</text>
+    </view>
+    <scroll-view scroll-x class="owned">
+      <view
+        wx:for="{{shown.tokens}}"
+        wx:key="key"
+        class="gem small"
+        style="background: {{item.hex}}"
+        data-color="{{item.key}}"
+        bindtap="tapOwned"
+      >{{item.key}} {{item.n}}</view>
+    </scroll-view>
+
+    <view class="strip-label">已迎入</view>
+    <scroll-view scroll-x class="strip">
+      <view wx:for="{{shown.tableau}}" wx:key="uid" class="slot mini {{item.evolveFrom ? 'from' : ''}}">
+        <view class="top">
+          <text class="pts">{{item.points}}</text>
+          <text wx:if="{{item.next}}" class="evo">→{{item.next}}</text>
+        </view>
+        <view class="px" style="{{item.pixel}}"></view>
+        <view class="nm">{{item.name}}</view>
+        <view class="bot">
+          <text wx:for="{{item.bonus}}" wx:for-item="gem" wx:key="k" class="pip" style="background: {{gem.hex}}">{{gem.k}}</text>
+        </view>
+      </view>
+      <view wx:if="{{!shown.tableau.length}}" class="muted">还没有</view>
+    </scroll-view>
+
+    <view class="strip-label">预留</view>
+    <scroll-view scroll-x class="strip">
+      <view
+        wx:for="{{shown.reserved}}"
+        wx:key="uid"
+        class="mini"
+        data-index="{{index}}"
+        bindtap="tapReserved"
+      >
+        <view wx:if="{{!item.hidden}}" class="px" style="{{item.pixel}}"></view>
+        <view wx:else class="hidden">暗</view>
+        <text>{{item.name}}</text>
+      </view>
+      <view wx:if="{{!shown.reserved.length}}" class="muted">没有预留</view>
+    </scroll-view>
+
+    <view class="actions" wx:if="{{mode === 'action'}}">
+      <button bindtap="mode3">三种</button>
+      <button bindtap="mode2">同色两枚</button>
+      <button class="ghost" data-row="1" bindtap="blind">盲抽一级顶牌</button>
+      <button class="ghost" data-row="2" bindtap="blind">盲抽二级顶牌</button>
+      <button class="ghost" data-row="3" bindtap="blind">盲抽三级顶牌</button>
+    </view>
+    <view class="actions" wx:if="{{mode === 'pick3' || mode === 'pick2'}}">
+      <button wx:if="{{mode === 'pick3'}}" bindtap="confirmTake">确定</button>
+      <button class="ghost" bindtap="cancelMode">取消</button>
+    </view>
+    <view class="actions" wx:if="{{mode === 'discard'}}">
+      <button bindtap="confirmDiscard">确认弃回 {{dropText}}</button>
+      <button class="ghost" bindtap="clearDrop">重选</button>
+    </view>
+    <view class="actions column" wx:if="{{mode === 'evolve'}}">
+      <button wx:for="{{options}}" wx:key="index" data-index="{{item.index}}" bindtap="doEvolve">{{item.text}}</button>
+      <button class="ghost" bindtap="skipEvolve">不进化</button>
+    </view>
+  </view>
+</view>

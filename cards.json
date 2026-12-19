@@ -1,0 +1,1492 @@
+[
+  {
+    "key": "jingwei",
+    "name": "女娃",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "石": 2,
+      "金": 1
+    },
+    "evolve": {
+      "青": 3
+    },
+    "next_name": "精卫",
+    "points": 0,
+    "feature": "炎帝之少女",
+    "source": "《北次三经》发鸠之山",
+    "copies": 3,
+    "xirang": false,
+    "folder": "一级",
+    "order": 1,
+    "file": "cards/一级/01_女娃.png"
+  },
+  {
+    "key": "jingwei",
+    "name": "精卫",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "青": 4,
+      "石": 2,
+      "金": 1
+    },
+    "evolve": {
+      "青": 4,
+      "石": 1
+    },
+    "next_name": "堙海",
+    "points": 2,
+    "feature": "文首、白喙、赤足",
+    "source": "《北次三经》发鸠之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 2,
+    "file": "cards/二级/01_精卫.png"
+  },
+  {
+    "key": "jingwei",
+    "name": "堙海",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "青": 6,
+      "石": 3,
+      "金": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "衔木石以堙东海",
+    "source": "《北次三经》发鸠之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 3,
+    "file": "cards/三级/01_堙海.png"
+  },
+  {
+    "key": "manman",
+    "name": "偏凫",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "石": 2,
+      "金": 1
+    },
+    "evolve": {
+      "青": 3
+    },
+    "next_name": "相得",
+    "points": 0,
+    "feature": "一翼一目，状如凫",
+    "source": "《西山经》崇吾之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 4,
+    "file": "cards/一级/02_偏凫.png"
+  },
+  {
+    "key": "manman",
+    "name": "相得",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "青": 4,
+      "石": 2,
+      "金": 1
+    },
+    "evolve": {
+      "青": 4,
+      "石": 1
+    },
+    "next_name": "蛮蛮",
+    "points": 2,
+    "feature": "相得乃飞",
+    "source": "《西山经》崇吾之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 5,
+    "file": "cards/二级/02_相得.png"
+  },
+  {
+    "key": "manman",
+    "name": "蛮蛮",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "青": 6,
+      "石": 3,
+      "金": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "见则天下大水",
+    "source": "《西山经》崇吾之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 6,
+    "file": "cards/三级/02_蛮蛮.png"
+  },
+  {
+    "key": "fuzhu",
+    "name": "白鹿",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "石": 2,
+      "金": 1
+    },
+    "evolve": {
+      "青": 3
+    },
+    "next_name": "四角",
+    "points": 0,
+    "feature": "状如白鹿",
+    "source": "《中次三经》敖岸之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 7,
+    "file": "cards/一级/03_白鹿.png"
+  },
+  {
+    "key": "fuzhu",
+    "name": "四角",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "青": 4,
+      "石": 2,
+      "金": 1
+    },
+    "evolve": {
+      "青": 4,
+      "石": 1
+    },
+    "next_name": "夫诸",
+    "points": 2,
+    "feature": "四角已具",
+    "source": "《中次三经》敖岸之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 8,
+    "file": "cards/二级/03_四角.png"
+  },
+  {
+    "key": "fuzhu",
+    "name": "夫诸",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "青",
+    "bonus": [
+      "青"
+    ],
+    "cost": {
+      "青": 6,
+      "石": 3,
+      "金": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "见则其邑大水",
+    "source": "《中次三经》敖岸之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 9,
+    "file": "cards/三级/03_夫诸.png"
+  },
+  {
+    "key": "bifang",
+    "name": "鹤形",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "青": 2,
+      "玉": 1
+    },
+    "evolve": {
+      "丹": 3
+    },
+    "next_name": "一足",
+    "points": 0,
+    "feature": "状如鹤",
+    "source": "《西山经》章莪之山",
+    "copies": 3,
+    "xirang": false,
+    "folder": "一级",
+    "order": 10,
+    "file": "cards/一级/04_鹤形.png"
+  },
+  {
+    "key": "bifang",
+    "name": "一足",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "丹": 4,
+      "青": 2,
+      "玉": 1
+    },
+    "evolve": {
+      "丹": 4,
+      "青": 1
+    },
+    "next_name": "毕方",
+    "points": 2,
+    "feature": "一足，赤文青质",
+    "source": "《西山经》章莪之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 11,
+    "file": "cards/二级/04_一足.png"
+  },
+  {
+    "key": "bifang",
+    "name": "毕方",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "丹": 6,
+      "青": 3,
+      "玉": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "见则其邑有讹火",
+    "source": "《西山经》章莪之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 12,
+    "file": "cards/三级/04_毕方.png"
+  },
+  {
+    "key": "feiyi",
+    "name": "华蛇",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "青": 2,
+      "玉": 1
+    },
+    "evolve": {
+      "丹": 3
+    },
+    "next_name": "六足",
+    "points": 0,
+    "feature": "太华之蛇",
+    "source": "《西山经》太华之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 13,
+    "file": "cards/一级/05_华蛇.png"
+  },
+  {
+    "key": "feiyi",
+    "name": "六足",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "丹": 4,
+      "青": 2,
+      "玉": 1
+    },
+    "evolve": {
+      "丹": 4,
+      "青": 1
+    },
+    "next_name": "肥遗",
+    "points": 2,
+    "feature": "六足已生",
+    "source": "《西山经》太华之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 14,
+    "file": "cards/二级/05_六足.png"
+  },
+  {
+    "key": "feiyi",
+    "name": "肥遗",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "丹": 6,
+      "青": 3,
+      "玉": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "四翼，见则天下大旱",
+    "source": "《西山经》太华之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 15,
+    "file": "cards/三级/05_肥遗.png"
+  },
+  {
+    "key": "gu",
+    "name": "钟山鼓",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "青": 2,
+      "玉": 1
+    },
+    "evolve": {
+      "丹": 3
+    },
+    "next_name": "鵕鸟",
+    "points": 0,
+    "feature": "人面而龙身",
+    "source": "《西山经》钟山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 16,
+    "file": "cards/一级/06_钟山鼓.png"
+  },
+  {
+    "key": "gu",
+    "name": "鵕鸟",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "丹": 4,
+      "青": 2,
+      "玉": 1
+    },
+    "evolve": {
+      "丹": 4,
+      "青": 1
+    },
+    "next_name": "旱鵕",
+    "points": 2,
+    "feature": "状如鸱，赤足直喙",
+    "source": "《西山经》钟山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 17,
+    "file": "cards/二级/06_鵕鸟.png"
+  },
+  {
+    "key": "gu",
+    "name": "旱鵕",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "丹",
+    "bonus": [
+      "丹"
+    ],
+    "cost": {
+      "丹": 6,
+      "青": 3,
+      "玉": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "见则其邑大旱",
+    "source": "《西山经》钟山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 18,
+    "file": "cards/三级/06_旱鵕.png"
+  },
+  {
+    "key": "feng",
+    "name": "丹穴鸡",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "丹": 2,
+      "青": 1
+    },
+    "evolve": {
+      "玉": 3
+    },
+    "next_name": "五采",
+    "points": 0,
+    "feature": "状如鸡",
+    "source": "《南山经》丹穴之山",
+    "copies": 3,
+    "xirang": false,
+    "folder": "一级",
+    "order": 19,
+    "file": "cards/一级/07_丹穴鸡.png"
+  },
+  {
+    "key": "feng",
+    "name": "五采",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "玉": 4,
+      "丹": 2,
+      "青": 1
+    },
+    "evolve": {
+      "玉": 4,
+      "丹": 1
+    },
+    "next_name": "凤皇",
+    "points": 2,
+    "feature": "五采而文",
+    "source": "《南山经》丹穴之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 20,
+    "file": "cards/二级/07_五采.png"
+  },
+  {
+    "key": "feng",
+    "name": "凤皇",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "玉": 6,
+      "丹": 3,
+      "青": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "自歌自舞，天下安宁",
+    "source": "《南山经》丹穴之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 21,
+    "file": "cards/三级/07_凤皇.png"
+  },
+  {
+    "key": "luan",
+    "name": "翟鸟",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "丹": 2,
+      "青": 1
+    },
+    "evolve": {
+      "玉": 3
+    },
+    "next_name": "五采翟",
+    "points": 0,
+    "feature": "状如翟",
+    "source": "《西山经》女床之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 22,
+    "file": "cards/一级/08_翟鸟.png"
+  },
+  {
+    "key": "luan",
+    "name": "五采翟",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "玉": 4,
+      "丹": 2,
+      "青": 1
+    },
+    "evolve": {
+      "玉": 4,
+      "丹": 1
+    },
+    "next_name": "鸾鸟",
+    "points": 2,
+    "feature": "五采文",
+    "source": "《西山经》女床之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 23,
+    "file": "cards/二级/08_五采翟.png"
+  },
+  {
+    "key": "luan",
+    "name": "鸾鸟",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "玉": 6,
+      "丹": 3,
+      "青": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "见则天下安宁",
+    "source": "《西山经》女床之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 24,
+    "file": "cards/三级/08_鸾鸟.png"
+  },
+  {
+    "key": "wenyao",
+    "name": "鲤鱼",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "丹": 2,
+      "青": 1
+    },
+    "evolve": {
+      "玉": 3
+    },
+    "next_name": "鸟翼",
+    "points": 0,
+    "feature": "状如鲤",
+    "source": "《西山经》泰器之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 25,
+    "file": "cards/一级/09_鲤鱼.png"
+  },
+  {
+    "key": "wenyao",
+    "name": "鸟翼",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "玉": 4,
+      "丹": 2,
+      "青": 1
+    },
+    "evolve": {
+      "玉": 4,
+      "丹": 1
+    },
+    "next_name": "文鳐",
+    "points": 2,
+    "feature": "鱼身而鸟翼",
+    "source": "《西山经》泰器之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 26,
+    "file": "cards/二级/09_鸟翼.png"
+  },
+  {
+    "key": "wenyao",
+    "name": "文鳐",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "玉",
+    "bonus": [
+      "玉"
+    ],
+    "cost": {
+      "玉": 6,
+      "丹": 3,
+      "青": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "白首赤喙，以夜飞",
+    "source": "《西山经》泰器之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 27,
+    "file": "cards/三级/09_文鳐.png"
+  },
+  {
+    "key": "bo",
+    "name": "白身马",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "石": 2,
+      "丹": 1
+    },
+    "evolve": {
+      "金": 3
+    },
+    "next_name": "虎牙",
+    "points": 0,
+    "feature": "白身黑尾",
+    "source": "《西山经》中曲之山",
+    "copies": 3,
+    "xirang": false,
+    "folder": "一级",
+    "order": 28,
+    "file": "cards/一级/10_白身马.png"
+  },
+  {
+    "key": "bo",
+    "name": "虎牙",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "金": 4,
+      "石": 2,
+      "丹": 1
+    },
+    "evolve": {
+      "金": 4,
+      "石": 1
+    },
+    "next_name": "驳",
+    "points": 2,
+    "feature": "一角，虎牙爪",
+    "source": "《西山经》中曲之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 29,
+    "file": "cards/二级/10_虎牙.png"
+  },
+  {
+    "key": "bo",
+    "name": "驳",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "金": 6,
+      "石": 3,
+      "丹": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "可以御兵",
+    "source": "《西山经》中曲之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 30,
+    "file": "cards/三级/10_驳.png"
+  },
+  {
+    "key": "xingtian",
+    "name": "刑天",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "石": 2,
+      "丹": 1
+    },
+    "evolve": {
+      "金": 3
+    },
+    "next_name": "断首",
+    "points": 0,
+    "feature": "与帝至此争神",
+    "source": "《海外西经》",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 31,
+    "file": "cards/一级/11_刑天.png"
+  },
+  {
+    "key": "xingtian",
+    "name": "断首",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "金": 4,
+      "石": 2,
+      "丹": 1
+    },
+    "evolve": {
+      "金": 4,
+      "石": 1
+    },
+    "next_name": "干戚",
+    "points": 2,
+    "feature": "葬之常羊之山",
+    "source": "《海外西经》",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 32,
+    "file": "cards/二级/11_断首.png"
+  },
+  {
+    "key": "xingtian",
+    "name": "干戚",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "金": 6,
+      "石": 3,
+      "丹": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "以乳为目，操干戚以舞",
+    "source": "《海外西经》",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 33,
+    "file": "cards/三级/11_干戚.png"
+  },
+  {
+    "key": "liangqu",
+    "name": "狸兽",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "石": 2,
+      "丹": 1
+    },
+    "evolve": {
+      "金": 3
+    },
+    "next_name": "白首",
+    "points": 0,
+    "feature": "状如狸",
+    "source": "《中次十一经》历石之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 34,
+    "file": "cards/一级/12_狸兽.png"
+  },
+  {
+    "key": "liangqu",
+    "name": "白首",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "金": 4,
+      "石": 2,
+      "丹": 1
+    },
+    "evolve": {
+      "金": 4,
+      "石": 1
+    },
+    "next_name": "梁渠",
+    "points": 2,
+    "feature": "白首虎爪",
+    "source": "《中次十一经》历石之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 35,
+    "file": "cards/二级/12_白首.png"
+  },
+  {
+    "key": "liangqu",
+    "name": "梁渠",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "金",
+    "bonus": [
+      "金"
+    ],
+    "cost": {
+      "金": 6,
+      "石": 3,
+      "丹": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "见则其国有大兵",
+    "source": "《中次十一经》历石之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 36,
+    "file": "cards/三级/12_梁渠.png"
+  },
+  {
+    "key": "jiuwei",
+    "name": "青丘狐",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "金": 2,
+      "青": 1
+    },
+    "evolve": {
+      "石": 3
+    },
+    "next_name": "九尾",
+    "points": 0,
+    "feature": "状如狐，音如婴儿",
+    "source": "《南山经》青丘之山",
+    "copies": 3,
+    "xirang": false,
+    "folder": "一级",
+    "order": 37,
+    "file": "cards/一级/13_青丘狐.png"
+  },
+  {
+    "key": "jiuwei",
+    "name": "九尾",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "石": 4,
+      "金": 2,
+      "青": 1
+    },
+    "evolve": {
+      "石": 4,
+      "金": 1
+    },
+    "next_name": "九尾狐",
+    "points": 2,
+    "feature": "九尾已具",
+    "source": "《南山经》青丘之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 38,
+    "file": "cards/二级/13_九尾.png"
+  },
+  {
+    "key": "jiuwei",
+    "name": "九尾狐",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "石": 6,
+      "金": 3,
+      "青": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "能食人，食者不蛊",
+    "source": "《南山经》青丘之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 39,
+    "file": "cards/三级/13_九尾狐.png"
+  },
+  {
+    "key": "paoxiao",
+    "name": "人面羊",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "金": 2,
+      "青": 1
+    },
+    "evolve": {
+      "石": 3
+    },
+    "next_name": "腋目",
+    "points": 0,
+    "feature": "羊身人面",
+    "source": "《北山经》钩吾之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 40,
+    "file": "cards/一级/14_人面羊.png"
+  },
+  {
+    "key": "paoxiao",
+    "name": "腋目",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "石": 4,
+      "金": 2,
+      "青": 1
+    },
+    "evolve": {
+      "石": 4,
+      "金": 1
+    },
+    "next_name": "狍鸮",
+    "points": 2,
+    "feature": "其目在腋下",
+    "source": "《北山经》钩吾之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 41,
+    "file": "cards/二级/14_腋目.png"
+  },
+  {
+    "key": "paoxiao",
+    "name": "狍鸮",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "石": 6,
+      "金": 3,
+      "青": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "虎齿人爪，是食人",
+    "source": "《北山经》钩吾之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 42,
+    "file": "cards/三级/14_狍鸮.png"
+  },
+  {
+    "key": "zhuhuai",
+    "name": "四角牛",
+    "level": 1,
+    "level_name": "一级",
+    "stage": 1,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "金": 2,
+      "青": 1
+    },
+    "evolve": {
+      "石": 3
+    },
+    "next_name": "彘耳",
+    "points": 0,
+    "feature": "状如牛而四角",
+    "source": "《北山经》北岳之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "一级",
+    "order": 43,
+    "file": "cards/一级/15_四角牛.png"
+  },
+  {
+    "key": "zhuhuai",
+    "name": "彘耳",
+    "level": 2,
+    "level_name": "二级",
+    "stage": 2,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "石": 4,
+      "金": 2,
+      "青": 1
+    },
+    "evolve": {
+      "石": 4,
+      "金": 1
+    },
+    "next_name": "诸怀",
+    "points": 2,
+    "feature": "人目、彘耳",
+    "source": "《北山经》北岳之山",
+    "copies": 2,
+    "xirang": false,
+    "folder": "二级",
+    "order": 44,
+    "file": "cards/二级/15_彘耳.png"
+  },
+  {
+    "key": "zhuhuai",
+    "name": "诸怀",
+    "level": 3,
+    "level_name": "三级",
+    "stage": 3,
+    "color": "石",
+    "bonus": [
+      "石"
+    ],
+    "cost": {
+      "石": 6,
+      "金": 3,
+      "青": 2
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "其音如鸣雁，是食人",
+    "source": "《北山经》北岳之山",
+    "copies": 1,
+    "xirang": false,
+    "folder": "三级",
+    "order": 45,
+    "file": "cards/三级/15_诸怀.png"
+  },
+  {
+    "key": "luwu",
+    "name": "陆吾",
+    "level": 0,
+    "level_name": "稀有",
+    "stage": 3,
+    "color": "玉",
+    "bonus": [
+      "玉",
+      "石"
+    ],
+    "cost": {
+      "玉": 3,
+      "石": 3
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 3,
+    "feature": "虎身九尾，人面虎爪",
+    "source": "《西山经》昆仑之丘",
+    "copies": 1,
+    "xirang": true,
+    "folder": "稀有",
+    "order": 46,
+    "file": "cards/稀有/01_陆吾.png"
+  },
+  {
+    "key": "yingzhao",
+    "name": "英招",
+    "level": 0,
+    "level_name": "稀有",
+    "stage": 3,
+    "color": "金",
+    "bonus": [
+      "金",
+      "青"
+    ],
+    "cost": {
+      "金": 3,
+      "青": 3
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 3,
+    "feature": "马身人面，虎文鸟翼",
+    "source": "《西山经》槐江之山",
+    "copies": 1,
+    "xirang": true,
+    "folder": "稀有",
+    "order": 47,
+    "file": "cards/稀有/02_英招.png"
+  },
+  {
+    "key": "kaiming",
+    "name": "开明",
+    "level": 0,
+    "level_name": "稀有",
+    "stage": 3,
+    "color": "石",
+    "bonus": [
+      "石",
+      "金"
+    ],
+    "cost": {
+      "石": 3,
+      "金": 3
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 3,
+    "feature": "类虎九首，皆人面",
+    "source": "《海内西经》",
+    "copies": 1,
+    "xirang": true,
+    "folder": "稀有",
+    "order": 48,
+    "file": "cards/稀有/03_开明.png"
+  },
+  {
+    "key": "kui",
+    "name": "夔",
+    "level": 0,
+    "level_name": "稀有",
+    "stage": 3,
+    "color": "丹",
+    "bonus": [
+      "丹",
+      "青"
+    ],
+    "cost": {
+      "丹": 3,
+      "青": 3
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 3,
+    "feature": "苍身无角，一足",
+    "source": "《大荒东经》流波山",
+    "copies": 1,
+    "xirang": true,
+    "folder": "稀有",
+    "order": 49,
+    "file": "cards/稀有/04_夔.png"
+  },
+  {
+    "key": "yayu",
+    "name": "窫窳",
+    "level": 0,
+    "level_name": "稀有",
+    "stage": 3,
+    "color": "石",
+    "bonus": [
+      "石",
+      "丹"
+    ],
+    "cost": {
+      "石": 3,
+      "丹": 3
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 3,
+    "feature": "赤身、人面、马足",
+    "source": "《北山经》少咸之山",
+    "copies": 1,
+    "xirang": true,
+    "folder": "稀有",
+    "order": 50,
+    "file": "cards/稀有/05_窫窳.png"
+  },
+  {
+    "key": "zhulong",
+    "name": "烛龙",
+    "level": 0,
+    "level_name": "大神",
+    "stage": 3,
+    "color": "丹",
+    "bonus": [
+      "丹",
+      "玉"
+    ],
+    "cost": {
+      "丹": 4,
+      "玉": 4
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 5,
+    "feature": "视昼瞑夜，身长千里",
+    "source": "《大荒北经》章尾山",
+    "copies": 1,
+    "xirang": true,
+    "folder": "大神",
+    "order": 51,
+    "file": "cards/大神/01_烛龙.png"
+  },
+  {
+    "key": "xiangliu",
+    "name": "相柳",
+    "level": 0,
+    "level_name": "大神",
+    "stage": 3,
+    "color": "青",
+    "bonus": [
+      "青",
+      "石"
+    ],
+    "cost": {
+      "青": 4,
+      "石": 4
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 5,
+    "feature": "九首，以食于九山",
+    "source": "《海外北经》",
+    "copies": 1,
+    "xirang": true,
+    "folder": "大神",
+    "order": 52,
+    "file": "cards/大神/02_相柳.png"
+  },
+  {
+    "key": "dijiang",
+    "name": "帝江",
+    "level": 0,
+    "level_name": "大神",
+    "stage": 3,
+    "color": "玉",
+    "bonus": [
+      "玉",
+      "丹"
+    ],
+    "cost": {
+      "玉": 4,
+      "丹": 4
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 5,
+    "feature": "六足四翼，浑敦无面目",
+    "source": "《西山经》天山",
+    "copies": 1,
+    "xirang": true,
+    "folder": "大神",
+    "order": 53,
+    "file": "cards/大神/03_帝江.png"
+  },
+  {
+    "key": "xiwangmu",
+    "name": "西王母",
+    "level": 0,
+    "level_name": "大神",
+    "stage": 3,
+    "color": "金",
+    "bonus": [
+      "金",
+      "石"
+    ],
+    "cost": {
+      "金": 4,
+      "石": 4
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "豹尾虎齿，蓬发戴胜",
+    "source": "《西山经》玉山",
+    "copies": 1,
+    "xirang": true,
+    "folder": "大神",
+    "order": 54,
+    "file": "cards/大神/04_西王母.png"
+  },
+  {
+    "key": "yinglong",
+    "name": "应龙",
+    "level": 0,
+    "level_name": "大神",
+    "stage": 3,
+    "color": "青",
+    "bonus": [
+      "青",
+      "金"
+    ],
+    "cost": {
+      "青": 4,
+      "金": 4
+    },
+    "evolve": {},
+    "next_name": "",
+    "points": 4,
+    "feature": "杀蚩尤与夸父",
+    "source": "《大荒东经》",
+    "copies": 1,
+    "xirang": true,
+    "folder": "大神",
+    "order": 55,
+    "file": "cards/大神/05_应龙.png"
+  }
+]
