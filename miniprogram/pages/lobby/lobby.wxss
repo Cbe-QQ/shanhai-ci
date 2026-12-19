@@ -1,0 +1,33 @@
+.page {
+  min-height: 100vh;
+  padding: 48rpx 36rpx;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 56rpx;
+  letter-spacing: 6rpx;
+}
+
+.lead {
+  margin-top: 16rpx;
+  color: #d9cbb8;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.list {
+  margin-top: 36rpx;
+}
+
+.player {
+  margin-bottom: 16rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #2a241d;
+}
+
+button {
+  margin-top: 36rpx;
+  width: 100%;
+}

@@ -1,9 +1,19 @@
 <view class="page">
   <view class="title">山海祠</view>
-  <view class="lead">按《山海经》的兽来玩。拿金木水火土，把兽迎到面前，食性够了再进化。先到 18 分的人触发最后一轮。</view>
+  <view class="lead">不同手机远程对局。先开房间，其他人用房间号加入。</view>
 
   <view class="block">
-    <view class="label">人数</view>
+    <view class="label">你的名字</view>
+    <input class="name" value="{{name}}" maxlength="6" bindinput="onName" />
+  </view>
+
+  <view class="block">
+    <view class="label">服务器</view>
+    <input class="name" value="{{server}}" bindinput="onServer" />
+  </view>
+
+  <view class="block">
+    <view class="label">开房人数</view>
     <view class="counts">
       <view
         wx:for="{{counts}}"
@@ -15,20 +25,12 @@
     </view>
   </view>
 
-  <view class="block">
-    <view class="label">姓名</view>
-    <input
-      wx:for="{{names}}"
-      wx:key="index"
-      class="name"
-      value="{{item}}"
-      data-i="{{index}}"
-      bindinput="rename"
-      maxlength="6"
-    />
-  </view>
+  <button class="start" bindtap="createRoom">开房间</button>
 
-  <button class="start" bindtap="start">开始</button>
+  <view class="block">
+    <view class="label">加入房间</view>
+    <input class="name" value="{{room}}" maxlength="4" placeholder="输入房间号" bindinput="onRoom" />
+  </view>
+  <button class="ghost" bindtap="joinRoom">加入</button>
   <button class="ghost" bindtap="openRules">规则</button>
-  <view class="lead">免费试玩。同一台手机轮流，不收费。</view>
 </view>

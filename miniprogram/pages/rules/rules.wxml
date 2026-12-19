@@ -1,6 +1,6 @@
 <scroll-view scroll-y class="page">
   <view class="title">山海祠规则</view>
-  <view class="note">免费试玩版。同一台手机轮流玩，不收费，也不收集个人信息。</view>
+  <view class="note">免费试玩版。不同手机进入同一房间远程对局，不收费，也不收集个人信息。</view>
 
   <view class="h">在玩什么</view>
   <view class="p">2 到 4 人轮流。你用金、木、水、火、土五种祭材，把兽迎到自己面前。迎来的兽留下永久食性，以后再迎会更便宜。低级兽还可以进化成牌上写的下一形态。</view>

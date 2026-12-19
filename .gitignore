@@ -3,6 +3,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+server/node_modules/
+
 # Local playtest leftovers
 miniprogram/playtest-state.json
 miniprogram/playtest-public.json

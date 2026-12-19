@@ -1,5 +1,6 @@
 const engine = require("../../utils/game.js");
 const music = require("../../utils/audio.js");
+const net = require("../../utils/net.js");
 
 function toast(title) {
   wx.showToast({ title, icon: "none", duration: 1600 });
@@ -8,59 +9,75 @@ function toast(title) {
 Page({
   data: {
     ready: false,
+    remote: false,
+    yourTurn: false,
   },
 
-  onLoad() {
-    const names = wx.getStorageSync("shanhai-players") || ["甲", "乙"];
-    const created = engine.createGame(names);
-    if (!created.ok) {
-      toast(created.error);
-      return;
-    }
-    this.G = created.state;
-    this.mode = "handoff";
-    this.viewSeat = -1;
+  onLoad(query) {
+    this.remote = query.remote === "1";
     this.pick = [];
     this.drop = {};
     this.options = [];
-    this.sync();
+    this.mode = "wait";
+    if (!this.remote) {
+      toast("请从房间进入对局");
+      return;
+    }
+    music.start();
+    this.off = net.onMessage((message) => this.onNet(message));
+    const saved = wx.getStorageSync("shanhai-room");
+    net.connect().then(() => {
+      net.send({ type: "resume", room: saved.code, playerId: saved.playerId });
+    }).catch((error) => toast(error.message));
   },
 
   onUnload() {
+    if (this.off) this.off();
     music.stop();
   },
 
-  hint() {
-    const person = this.G.players[this.G.current];
-    if (this.mode === "handoff") return `把手机交给 ${person.name}`;
-    if (this.mode === "pick3") return this.pick.length ? `已选 ${this.pick.join("、")}` : "点三种不同颜色";
-    if (this.mode === "pick2") return "点一种不少于 4 枚的祭材";
-    if (this.mode === "discard") return `${person.name} 手里有 ${engine.tokenTotal(person.tokens)} 枚，需要弃到 10 枚`;
-    if (this.mode === "evolve") return "食性够了就可以进化，也可以跳过";
-    if (this.mode === "over") return "对局结束";
-    return "拿祭材、预留，或迎入";
+  onNet(message) {
+    if (message.type === "error") {
+      toast(message.error);
+      return;
+    }
+    if (message.type === "evolved") {
+      music.playEvolve(message.name);
+      return;
+    }
+    if (message.type !== "state" || !message.game) return;
+    this.applyRemote(message.game);
   },
 
-  sync() {
-    const viewer = this.viewSeat < 0 ? -1 : this.viewSeat;
-    const view = engine.present(this.G, viewer);
-    const shownIndex = this.viewSeat < 0 ? this.G.current : this.viewSeat;
+  applyRemote(game) {
+    const view = game.view;
+    const yourTurn = !!game.yourTurn;
+    let mode = "wait";
+    if (view.over) mode = "over";
+    else if (yourTurn) mode = game.phase === "action" ? (this.mode === "pick3" || this.mode === "pick2" ? this.mode : "action") : game.phase;
+    this.mode = mode;
+    this.yourTurn = yourTurn;
+    this.seat = game.seat;
+    this.options = game.options || [];
+    const shown = view.players[game.seat];
     this.setData({
       ready: true,
-      mode: this.mode,
-      hint: this.hint(),
+      remote: true,
+      yourTurn,
+      mode,
+      hint: this.hint(view, yourTurn, mode),
       pick: this.pick,
       picked: this.pick.reduce((map, color) => {
         map[color] = true;
         return map;
       }, {}),
       dropText: this.dropText(),
-      options: (this.options || []).map((item, index) => ({
+      options: this.options.map((item, index) => ({
         index,
         text: `${item.fromName} → ${item.toName}`,
       })),
-      shown: view.players[shownIndex],
-      shownIndex,
+      shown,
+      shownIndex: game.seat,
       rows: view.rows,
       supply: view.supply,
       players: view.players,
@@ -74,94 +91,54 @@ Page({
     });
   },
 
+  hint(view, yourTurn, mode) {
+    if (mode === "over") return "对局结束";
+    if (!yourTurn) return "等待 " + view.currentName;
+    if (mode === "pick3") return this.pick.length ? `已选 ${this.pick.join("、")}` : "点三种不同颜色";
+    if (mode === "pick2") return "点一种不少于 4 枚的祭材";
+    if (mode === "discard") return "手里超过 10 枚，弃到正好 10 枚";
+    if (mode === "evolve") return "食性够了就可以进化，也可以跳过";
+    return "拿祭材、预留，或迎入";
+  },
+
   dropText() {
-    const parts = engine.ALL.filter((key) => this.drop[key]).map((key) => `${key}${this.drop[key]}`);
-    return parts.join(" ");
+    return engine.ALL.filter((key) => this.drop[key]).map((key) => `${key}${this.drop[key]}`).join(" ");
   },
 
-  act(result) {
-    if (!result.ok) {
-      toast(result.error);
-      return;
-    }
+  sendMove(move) {
+    net.send({ type: "move", move });
     this.pick = [];
-    this.afterAction();
-  },
-
-  afterAction() {
-    if (engine.mustDiscard(this.G, this.G.current)) {
-      this.mode = "discard";
-      this.drop = {};
-      this.viewSeat = this.G.current;
-      this.sync();
-      return;
-    }
-    this.toEvolve();
-  },
-
-  toEvolve() {
-    this.options = engine.evolutionOptions(this.G, this.G.current);
-    this.viewSeat = this.G.current;
-    if (this.options.length) {
-      this.mode = "evolve";
-      this.sync();
-      return;
-    }
-    this.endTurn();
-  },
-
-  endTurn() {
-    engine.finishTurn(this.G);
-    this.pick = [];
-    this.drop = {};
-    this.options = [];
-    if (this.G.over) {
-      this.mode = "over";
-      this.viewSeat = 0;
-      this.sync();
-      return;
-    }
-    this.mode = "handoff";
-    this.viewSeat = -1;
-    this.sync();
-  },
-
-  beginTurn() {
-    music.start();
-    this.mode = "action";
-    this.viewSeat = this.G.current;
-    this.sync();
   },
 
   toggleMusic() {
     music.toggle();
-    this.sync();
+    this.setData({ musicOn: music.isEnabled() });
   },
 
   mode3() {
-    if (this.mode !== "action") return;
+    if (!this.yourTurn || this.mode !== "action") return;
     this.mode = "pick3";
     this.pick = [];
-    this.sync();
+    this.setData({ mode: "pick3", pick: [], hint: "点三种不同颜色" });
   },
 
   mode2() {
-    if (this.mode !== "action") return;
+    if (!this.yourTurn || this.mode !== "action") return;
     this.mode = "pick2";
-    this.sync();
+    this.setData({ mode: "pick2", hint: "点一种不少于 4 枚的祭材" });
   },
 
   cancelMode() {
     this.mode = "action";
     this.pick = [];
-    this.drop = {};
-    this.sync();
+    this.setData({ mode: "action", pick: [], picked: {}, hint: "拿祭材、预留，或迎入" });
   },
 
   tapSupply(event) {
+    if (!this.yourTurn) return;
     const color = event.currentTarget.dataset.color;
     if (this.mode === "pick2") {
-      this.act(engine.takeTwo(this.G, this.G.current, color));
+      this.sendMove({ type: "take2", color });
       return;
     }
     if (this.mode !== "pick3") return;
@@ -172,18 +149,26 @@ Page({
     const index = this.pick.indexOf(color);
     if (index >= 0) this.pick.splice(index, 1);
     else if (this.pick.length < 3) this.pick.push(color);
-    this.sync();
+    this.setData({
+      pick: this.pick,
+      picked: this.pick.reduce((map, item) => {
+        map[item] = true;
+        return map;
+      }, {}),
+      hint: this.pick.length ? `已选 ${this.pick.join("、")}` : "点三种不同颜色",
+    });
   },
 
   confirmTake() {
-    this.act(engine.takeThree(this.G, this.G.current, this.pick));
+    this.sendMove({ type: "take3", colors: this.pick });
   },
 
   tapMarket(event) {
-    if (this.mode !== "action") return;
+    if (!this.yourTurn || this.mode !== "action") return;
     const row = event.currentTarget.dataset.row;
     const index = Number(event.currentTarget.dataset.index);
-    const card = this.G.market[row][index];
+    const slot = this.data.rows.find((item) => item.id === row).slots[index];
+    const card = slot && slot.card;
     if (!card) return;
     const items = ["迎入"];
     if (row !== "rare" && row !== "legend") items.push("预留");
@@ -193,58 +178,39 @@ Page({
       success: (res) => {
         const choice = items[res.tapIndex];
         if (choice === "看记载") {
-          this.showCard(card.def);
+          wx.showModal({ title: card.name, content: `${card.feature || ""}\n${card.source || ""}`, showCancel: false });
           return;
         }
         if (choice === "预留") {
-          this.act(engine.reserveMarket(this.G, this.G.current, row, index));
+          this.sendMove({ type: "reserve", row, index });
           return;
         }
         wx.showModal({
-          title: `迎入 ${card.def.name}`,
-          content: card.def.xirang ? "要支付费用，并且至少一枚息壤。" : "按费用支付，已有食性会先抵掉。",
+          title: `迎入 ${card.name}`,
+          content: card.xirang ? "要支付费用，并且至少一枚息壤。" : "按费用支付，已有食性会先抵掉。",
           success: (modal) => {
-            if (!modal.confirm) return;
-            this.act(engine.buyMarket(this.G, this.G.current, row, index));
+            if (modal.confirm) this.sendMove({ type: "buy", row, index });
           },
         });
       },
     });
   },
 
-  showCard(def) {
-    wx.showModal({
-      title: def.name,
-      content: `${def.feature}\n${def.source}`,
-      showCancel: false,
-    });
-  },
-
-  lookSlot(event) {
-    const row = event.currentTarget.dataset.row;
-    const index = Number(event.currentTarget.dataset.index);
-    const card = this.G.market[row][index];
-    if (card) this.showCard(card.def);
-  },
-
   blind(event) {
-    if (this.mode !== "action") return;
-    const row = String(event.currentTarget.dataset.row);
-    this.act(engine.reserveDeck(this.G, this.G.current, row));
+    if (!this.yourTurn || this.mode !== "action") return;
+    this.sendMove({ type: "blind", row: String(event.currentTarget.dataset.row) });
   },
 
   tapReserved(event) {
-    if (this.mode !== "action") return;
-    if (this.viewSeat !== this.G.current) return;
+    if (!this.yourTurn || this.mode !== "action") return;
     const index = Number(event.currentTarget.dataset.index);
-    const card = this.G.players[this.G.current].reserved[index];
-    if (!card) return;
+    const card = this.data.shown.reserved[index];
+    if (!card || card.hidden) return;
     wx.showModal({
-      title: `迎入 ${card.def.name}`,
+      title: `迎入 ${card.name}`,
       content: "用预留的这张迎入。",
       success: (modal) => {
-        if (!modal.confirm) return;
-        this.act(engine.buyReserved(this.G, this.G.current, index));
+        if (modal.confirm) this.sendMove({ type: "buyReserved", index });
       },
     });
   },
@@ -252,49 +218,32 @@ Page({
   tapOwned(event) {
     if (this.mode !== "discard") return;
     const color = event.currentTarget.dataset.color;
-    const owned = this.G.players[this.G.current].tokens[color];
+    const owned = (this.data.shown.tokens.find((item) => item.key === color) || {}).n || 0;
     const used = this.drop[color] || 0;
     if (used >= owned) return;
     this.drop[color] = used + 1;
-    this.sync();
+    this.setData({ dropText: this.dropText() });
   },
 
   clearDrop() {
     this.drop = {};
-    this.sync();
+    this.setData({ dropText: "" });
   },
 
   confirmDiscard() {
-    const result = engine.discardDown(this.G, this.G.current, this.drop);
-    if (!result.ok) {
-      toast(result.error);
-      return;
-    }
+    this.sendMove({ type: "discard", drop: this.drop });
     this.drop = {};
-    this.toEvolve();
   },
 
   doEvolve(event) {
-    const index = Number(event.currentTarget.dataset.index);
-    const option = this.options[index];
-    const result = engine.evolve(this.G, this.G.current, option);
-    if (!result.ok) {
-      toast(result.error);
-      return;
-    }
-    music.playEvolve(option.toName);
-    this.endTurn();
+    this.sendMove({ type: "evolve", index: Number(event.currentTarget.dataset.index) });
   },
 
   skipEvolve() {
-    this.endTurn();
+    this.sendMove({ type: "skip" });
   },
 
-  showPlayer(event) {
-    if (this.mode === "handoff" || this.mode === "over") return;
-    this.viewSeat = Number(event.currentTarget.dataset.index);
-    this.sync();
-  },
+  showPlayer() {},
 
   openRules() {
     wx.navigateTo({ url: "/pages/rules/rules" });

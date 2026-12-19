@@ -1,0 +1,13 @@
+{
+  "name": "shanhai-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "山海祠远程对局服务器",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

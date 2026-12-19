@@ -1,5 +1,5 @@
 {
-  "pages": ["pages/home/home", "pages/game/game", "pages/rules/rules"],
+  "pages": ["pages/home/home", "pages/lobby/lobby", "pages/game/game", "pages/rules/rules"],
   "window": {
     "navigationBarTitleText": "山海祠",
     "navigationBarBackgroundColor": "#1c1712",

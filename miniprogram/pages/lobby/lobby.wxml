@@ -1,0 +1,10 @@
+<view class="page" wx:if="{{ready}}">
+  <view class="title">房间 {{code}}</view>
+  <view class="lead">把房间号发给其他人。人数齐了以后，由开房的人开始。</view>
+  <view class="list">
+    <view wx:for="{{players}}" wx:key="id" class="player">{{item.name}}{{item.connected ? "" : " · 断开"}}</view>
+  </view>
+  <view class="lead">已到 {{players.length}} / {{count}} 人</view>
+  <button wx:if="{{host}}" bindtap="start">开始对局</button>
+  <view wx:else class="lead">等待开房的人开始</view>
+</view>

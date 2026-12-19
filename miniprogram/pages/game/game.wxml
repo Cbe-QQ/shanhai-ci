@@ -28,7 +28,7 @@
     </view>
   </view>
 
-  <scroll-view scroll-y class="market" wx:if="{{mode !== 'handoff' && mode !== 'over'}}">
+  <scroll-view scroll-y class="market" wx:if="{{mode !== 'over'}}">
     <view wx:for="{{rows}}" wx:key="id" class="row">
       <view class="row-label">{{item.label}}，只亮下面这几张。牌库剩 {{item.left}} 张，不能翻看</view>
       <scroll-view scroll-x class="slots">
@@ -70,17 +70,13 @@
     </view>
   </scroll-view>
 
-  <view class="handoff" wx:if="{{mode === 'handoff'}}">
-    <button bindtap="beginTurn">我是 {{currentName}}，开始</button>
-  </view>
-
   <view class="over" wx:if="{{mode === 'over'}}">
     <view class="over-title">祠成</view>
     <view wx:for="{{ranking}}" wx:key="name" class="rank">{{index + 1}}. {{item.name}}　{{item.score}} 分</view>
     <button bindtap="again">再来一局</button>
   </view>
 
-  <view class="dock" wx:if="{{mode !== 'handoff' && mode !== 'over'}}">
+  <view class="dock" wx:if="{{mode !== 'over'}}">
     <view class="who">{{shown.name}} · {{shown.score}} 分 · 手里 {{shown.total}} 枚</view>
     <view class="line" wx:if="{{shown.bonus.length}}">
       <text class="tiny">食性</text>
@@ -129,7 +125,7 @@
       <view wx:if="{{!shown.reserved.length}}" class="muted">没有预留</view>
     </scroll-view>
 
-    <view class="actions" wx:if="{{mode === 'action'}}">
+    <view class="actions" wx:if="{{mode === 'action' && yourTurn}}">
       <button bindtap="mode3">三种</button>
       <button bindtap="mode2">同色两枚</button>
       <button class="ghost" data-row="1" bindtap="blind">盲抽一级顶牌</button>
